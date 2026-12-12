@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameter zero gives the W state, and one gives the Greenberger–Horne–Zeilinger state. Both are included by the weak inequalities.",
+      "clause": "three-qubit-family-and-marginal",
+      "conclusion": "All three one-qubit reductions have the same determinant. Expanding the two diagonal entries and the common off-diagonal entry gives the polynomial in the Lean definition.",
+      "definitions": "The Greenberger–Horne–Zeilinger state and the W state have disjoint computational supports. Their nonnegative amplitudes are the square roots of the mixing parameter and its complement.",
+      "dependencies": "The scalar determinant uses the computational-basis coefficients in Equation Six and the partial trace over the two complementary qubits.",
+      "hypotheses": "The interval bounds guarantee real nonnegative mixing amplitudes. The three systems are qubits, and the family is invariant under their permutations.",
+      "nonvacuity": "The two orthogonal component states have unit norm, so every real parameter in the stated interval gives a normalized state.",
+      "quantifiers": "One real mixing parameter determines a normalized state on three two-dimensional systems. The final quantifier ranges over the entire closed unit interval.",
+      "scope_and_credit": "Xu, Imai, and Gühne define this particular pure-state family in Equation Six on page three. The determinant is its scalar expression in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant stays between one fifth and one quarter on the parameter interval. At one quarter the entropy expression evaluates at the eigenvalue one half.",
+      "clause": "input-entanglement-measures",
+      "conclusion": "The three cuts each contribute the square root of the marginal determinant for negativity. The three marginal entropies carry a total coefficient of three halves for squashed entanglement.",
+      "definitions": "Negativity sums the standard nonnegative contributions from the three one-qubit partial transposes. Squashed entanglement takes half the conditional multipartite information.",
+      "dependencies": "The pure-state partial-transpose spectrum and the pure-state reduction below Equation Five identify the scalar functions. Dividing natural logarithms by the logarithm of two uses bits.",
+      "hypotheses": "The pure input has the same one-qubit spectrum for each subsystem. The determinant identifies the smaller eigenvalue of a qubit density matrix.",
+      "nonvacuity": "The computational-basis coefficients yield trace-one one-qubit marginals for the whole interval. Their eigenvalues are real and lie in the unit interval.",
+      "quantifiers": "Both measures apply to the same pure input at every parameter. The final conjunction explicitly uses each pair of scalar functions.",
+      "scope_and_credit": "The paper gives the measure definitions in Equations Four and Five. The nonnegative sign of negativity follows its pure-state evaluation in Appendix G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complex phases are allowed, including the measurement directions omitted by any particular numerical grid. The same basis domain applies at both parameter endpoints.",
+      "clause": "complex-projective-measurements",
+      "conclusion": "Complex squared norms enforce the two unit conditions and the conjugated inner product enforces orthogonality. These conditions parameterize every allowed basis.",
+      "definitions": "Each normalized bra determines a rank-one projector, and its orthogonal bra determines the complementary projector on the measured qubit.",
+      "dependencies": "Observation Two and Appendix B use the convex decomposition of qubit-to-qubit entanglement-breaking channels. Appendix C permits orthogonal encoding of the two outcomes.",
+      "hypotheses": "Classicalization acts on the third qubit and prepares a qubit register. Both measures are convex and monotone under local operations and classical communication.",
+      "nonvacuity": "The two computational basis bras satisfy the two unit conditions and the orthogonality condition, so measurements are available at every parameter.",
+      "quantifiers": "The optimization ranges over ordered pairs of orthonormal complex vectors of length two. Changing the order simply interchanges the classical labels.",
+      "scope_and_credit": "This reduction is an established result of the original authors. Their numerical computation of the example samples the continuous measurement domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expressions specialize directly when either mixing amplitude vanishes. If the weight vanishes then all entries and the determinant vanish as well.",
+      "clause": "conditional-coefficient-matrix",
+      "conclusion": "The two off-diagonal entries coincide, which explains their multiplicity in the weight. The determinant is the diagonal product minus the square of the off-diagonal entry.",
+      "definitions": "Contracting the third qubit with a bra gives the symmetric two-by-two coefficient matrix shown in the manuscript. The squared norm is its branch probability.",
+      "dependencies": "Equation Six specifies the input coefficients, and Equation Twenty-Seven with its branch definitions specifies the partial contraction and its outcome probability.",
+      "hypotheses": "The matrix entries use the real nonnegative amplitudes of the fixed input and the complex coefficients of the measurement bra in the computational basis.",
+      "nonvacuity": "Taking the two computational basis bras gives the two slices of the normalized input. For any orthonormal basis the two branch weights sum to one.",
+      "quantifiers": "For each real parameter in the interval, use one two-entry measurement bra for each projective outcome. The branch definitions are used once for each bra.",
+      "scope_and_credit": "The coefficient matrix is the scalar representation of the original input and conditional state. Its use is limited to the three-qubit family in the stated question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the weight is zero, the determinant vanishes, and the real division convention and the outer weight give a zero entropy contribution.",
+      "clause": "weighted-branch-entanglements",
+      "conclusion": "Weighted negativity equals twice the square root of the squared determinant. Weighted squashed entanglement equals the weight times one binary marginal entropy.",
+      "definitions": "The squared determinant of the unnormalized coefficient matrix yields the normalized marginal determinant after division by the squared weight.",
+      "dependencies": "Appendix C Equation Twenty-Eight gives the factor of two for negativity. Equation Twenty-Nine and the pure-state entropy formula give one half of the marginal entropy sum.",
+      "hypotheses": "Each nonzero branch is a pure state on the first two qubits, and the third system is a local pure flag when evaluating that branch.",
+      "nonvacuity": "The two branch weights sum to one, so at least one normalized branch exists for every measurement. Its normalized determinant lies between zero and one quarter.",
+      "quantifiers": "For each outcome, the contribution for the chosen measure is weighted by the probability of that outcome. The two outcomes are added.",
+      "scope_and_credit": "Equation Thirty of Appendix C omits the factor of one half present in Equation Twenty-Nine. The target follows the measure defined by Equation Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment and the universal bound both apply at the endpoints as well as at interior parameters. The branch convention covers weight zero.",
+      "clause": "attained-optimal-loss",
+      "conclusion": "The witness exhibits equality and the universal comparison bounds all trial losses below by that witness value. Together they express the exact optimum.",
+      "definitions": "A loss equals input entanglement minus the sum of the two weighted branch values. Minimizing that difference maximizes the retained entanglement.",
+      "dependencies": "Appendix B and the flag equality in Appendix A justify the restriction and weighted objective. Appendix C Equation Twenty-Seven gives the subtraction and maximization.",
+      "hypotheses": "The input is fixed during the optimization, and the output flags are orthogonal qubit states. Each trial basis satisfies the norm and inner-product equations.",
+      "nonvacuity": "The measurement set contains the computational basis and is closed and bounded in finite real dimension. The retained objective is continuous there, including at zero branch weight.",
+      "quantifiers": "For each parameter and measure, there exists one attaining basis and every orthonormal complex basis obeys the same loss lower bound.",
+      "scope_and_credit": "This clause expresses the paper’s channel optimization exactly for a qubit register. The numerical angular grid is evidence for the observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate is itself in the interval. The weak inequalities include equality and cover both endpoints without requiring a unique minimizer.",
+      "clause": "common-minimizer-for-both-measures",
+      "conclusion": "Both the input value and the optimal loss at the candidate are at most their respective values at every allowed parameter.",
+      "definitions": "The candidate is two fifths. The other quantity compared for each measure is the optimal classicalization loss defined through attainment and a lower bound.",
+      "dependencies": "The scalar input and branch functions implement Equations Four through Six and the optimization in Appendix C. This clause uses both instances of that optimization.",
+      "hypotheses": "The comparison fixes the state family, the measured qubit, the qubit register, and the allowed bases. The choices of attaining bases may depend on the parameter and the measure.",
+      "nonvacuity": "The interval contains the candidate and both endpoints, and the measurement domain is nonempty. The quantified loss values are characterized by a basis that attains them.",
+      "quantifiers": "The final conjunction instantiates the same proposition for each of two measures. Each compares the exact candidate with every real parameter in the closed unit interval.",
+      "scope_and_credit": "The authors state the open question after Equation Six on page three. Figure Two identifies the decimal candidate, and the target gives it as an exact rational number.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "576b312ef46b4d53807f98d2ce82e0bb14f1268e149c74c1dc8bc4556fbb11e8",
+  "repository": "lean4human/L4H-20261212-014711-6972-CoincidentEntanglementMinimaUnderQubitClassicalization",
+  "reviewer_operation": "site-review-hgz25UI6Je8NsnB3tF532hBBxYYYH5hxf6o6GUXLcw8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the full three-qubit question following Equation Six, including the input family and its closed interval, both entanglement definitions, the reduction to all allowed complex measurement bases, the pure conditional branches, attainment and comparison at each parameter, and the two universal comparisons at the reported candidate. The last paragraph of Section Five, subsection B independently asks about simultaneous unboundedness. The maximum discussed in the example is reported numerical context for the authors’ separate question about a common minimum.",
+  "source_digest": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762",
+  "target_id": "proposition"
+}

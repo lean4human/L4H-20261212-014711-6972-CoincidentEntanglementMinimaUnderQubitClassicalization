@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For three qubits $A,B,C$, let $\\rho_p=|\\psi(p)\\rangle\\langle\\psi(p)|$, where\n$$\n|\\psi(p)\\rangle=\\sqrt{p}\\,|\\mathrm{GHZ}\\rangle+\\sqrt{1-p}\\,|W\\rangle,\\qquad 0\\le p\\le1,\n$$\n$$\n|\\mathrm{GHZ}\\rangle=\\frac{|000\\rangle+|111\\rangle}{\\sqrt 2},\\qquad\n|W\\rangle=\\frac{|001\\rangle+|010\\rangle+|100\\rangle}{\\sqrt 3}.\n$$",
+      "id": "three-qubit-family-and-marginal",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let marginalDeterminant (p : ℝ) : ℝ := (5 * p ^ 2 - 4 * p + 8) / 36",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the tripartite negativity and the tripartite squashed entanglement from the paper.\n$$\n\\mathcal N_{ABC}(\\rho)=\\sum_{Y\\in\\{A,B,C\\}}\\frac{\\|\\rho^{T_Y}\\|_1-1}{2},\n\\qquad\nE_{\\mathrm{sq}}(\\rho)=\\frac12\\min_{\\operatorname{tr}_X\\gamma=\\rho}\n\\bigl[S(AX)+S(BX)+S(CX)-S(ABCX)-2S(X)\\bigr].\n$$\nHere $T_Y$ denotes partial transposition on $Y$, $\\|\\cdot\\|_1$ is the trace norm, $\\gamma$ is a state extension, and $S$ is the von Neumann entropy in bits.\n\nObservation Two and Supplemental Appendix C reduce the optimization to all orthonormal bases of the complex qubit $C$. Let $P_0,P_1$ be the rank-one projectors of such a basis and encode the two outcomes in orthogonal qubit states. For probabilities $q_i$ and conditional states $\\sigma_i$, the reduced optimization is\n$$\nq_i\\sigma_i=\\operatorname{tr}_C\\!\\bigl(\\rho_p(I_{AB}\\otimes P_i)\\bigr),\n\\qquad\n\\Delta_E(\\rho_p)=E(\\rho_p)-\\max_{\\{P_0,P_1\\}}\\sum_{i=0}^1 q_i E(\\sigma_i\\otimes|0\\rangle\\langle0|).\n$$\nA zero-probability outcome contributes zero.\n\nFor the scalar Lean formulation, $d(p)$ is the determinant of any one-qubit marginal of $\\rho_p$, and $h_2$ is the binary entropy in bits.\n$$\nd(p)=\\frac{5p^2-4p+8}{36},\\qquad\nh_d(x)=h_2\\!\\left(\\frac{1-\\sqrt{1-4x}}2\\right).\n$$\nThe two input entanglements are $3\\sqrt{d(p)}$ and $\\tfrac32 h_d(d(p))$. The unnormalized conditional state has coefficient matrix",
+      "id": "input-entanglement-measures",
+      "lean_fragment": "  let marginalDeterminant (p : ℝ) : ℝ := (5 * p ^ 2 - 4 * p + 8) / 36\n  let binaryEntropy (x : ℝ) : ℝ :=\n    -(x * Real.log x + (1 - x) * Real.log (1 - x)) / Real.log 2\n  let entropyFromDeterminant (d : ℝ) : ℝ :=\n    binaryEntropy ((1 - Real.sqrt (1 - 4 * d)) / 2)\n  let initialNegativity (p : ℝ) : ℝ := 3 * Real.sqrt (marginalDeterminant p)\n  let initialSquashed (p : ℝ) : ℝ := 3 / 2 * entropyFromDeterminant (marginalDeterminant p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Observation Two and Supplemental Appendix C reduce the optimization to all orthonormal bases of the complex qubit $C$. Let $P_0,P_1$ be the rank-one projectors of such a basis and encode the two outcomes in orthogonal qubit states. For probabilities $q_i$ and conditional states $\\sigma_i$, the reduced optimization is\n$$\nq_i\\sigma_i=\\operatorname{tr}_C\\!\\bigl(\\rho_p(I_{AB}\\otimes P_i)\\bigr),\n\\qquad\n\\Delta_E(\\rho_p)=E(\\rho_p)-\\max_{\\{P_0,P_1\\}}\\sum_{i=0}^1 q_i E(\\sigma_i\\otimes|0\\rangle\\langle0|).\n$$\nA zero-probability outcome contributes zero.",
+      "id": "complex-projective-measurements",
+      "lean_fragment": "  let isMeasurement (u v : Fin 2 → ℂ) : Prop :=\n    Complex.normSq (u 0) + Complex.normSq (u 1) = 1 ∧\n    Complex.normSq (v 0) + Complex.normSq (v 1) = 1 ∧\n    star (u 0) * v 0 + star (u 1) * v 1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two input entanglements are $3\\sqrt{d(p)}$ and $\\tfrac32 h_d(d(p))$. The unnormalized conditional state has coefficient matrix\n$$\nM_u=\\begin{pmatrix}a u_0+b u_1&b u_0\\\\ b u_0&a u_1\\end{pmatrix},\n\\qquad a=\\sqrt{p/2},\\quad b=\\sqrt{(1-p)/3}.\n$$\nHere $u=(u_0,u_1)$ is the measurement bra. With $w_u=\\operatorname{tr}(M_uM_u^\\dagger)$ and $D_u=|\\det M_u|^2$, the two contributions of this outcome to retained entanglement are $2\\sqrt{D_u}$ and $w_u h_d(D_u/w_u^2)$, with the latter defined as zero at $w_u=0$. The outcome contributions are added for the two orthonormal bras.",
+      "id": "conditional-coefficient-matrix",
+      "lean_fragment": "  let branchData (p : ℝ) (u : Fin 2 → ℂ) : ℝ × ℝ :=\n    let a : ℂ := (Real.sqrt (p / 2) : ℝ)\n    let b : ℂ := (Real.sqrt ((1 - p) / 3) : ℝ)\n    let topLeft := a * u 0 + b * u 1\n    let offDiagonal := b * u 0\n    let bottomRight := a * u 1\n    let weight :=\n      Complex.normSq topLeft + 2 * Complex.normSq offDiagonal + Complex.normSq bottomRight\n    let determinantSq := Complex.normSq (topLeft * bottomRight - offDiagonal ^ 2)\n    (weight, determinantSq)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $u=(u_0,u_1)$ is the measurement bra. With $w_u=\\operatorname{tr}(M_uM_u^\\dagger)$ and $D_u=|\\det M_u|^2$, the two contributions of this outcome to retained entanglement are $2\\sqrt{D_u}$ and $w_u h_d(D_u/w_u^2)$, with the latter defined as zero at $w_u=0$. The outcome contributions are added for the two orthonormal bras.",
+      "id": "weighted-branch-entanglements",
+      "lean_fragment": "  let retainedNegativity (p : ℝ) (u : Fin 2 → ℂ) : ℝ :=\n    2 * Real.sqrt (branchData p u).2\n  let retainedSquashed (p : ℝ) (u : Fin 2 → ℂ) : ℝ :=\n    let (weight, determinantSq) := branchData p u\n    weight * entropyFromDeterminant (determinantSq / weight ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Observation Two and Supplemental Appendix C reduce the optimization to all orthonormal bases of the complex qubit $C$. Let $P_0,P_1$ be the rank-one projectors of such a basis and encode the two outcomes in orthogonal qubit states. For probabilities $q_i$ and conditional states $\\sigma_i$, the reduced optimization is\n$$\nq_i\\sigma_i=\\operatorname{tr}_C\\!\\bigl(\\rho_p(I_{AB}\\otimes P_i)\\bigr),\n\\qquad\n\\Delta_E(\\rho_p)=E(\\rho_p)-\\max_{\\{P_0,P_1\\}}\\sum_{i=0}^1 q_i E(\\sigma_i\\otimes|0\\rangle\\langle0|).\n$$\nA zero-probability outcome contributes zero.",
+      "id": "attained-optimal-loss",
+      "lean_fragment": "  let isOptimalLoss (initial : ℝ → ℝ) (retained : ℝ → (Fin 2 → ℂ) → ℝ)\n      (p loss : ℝ) : Prop :=\n    (∃ u v : Fin 2 → ℂ, isMeasurement u v ∧\n      loss = initial p - (retained p u + retained p v)) ∧\n    (∀ u v : Fin 2 → ℂ, isMeasurement u v →\n      loss ≤ initial p - (retained p u + retained p v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classicalize $C$ by an entanglement-breaking channel from a qubit to a qubit, and let $\\Delta_E(\\rho_p)$ be the least loss of entanglement for such a channel. The authors report numerically that $p=0.4$ minimizes both the initial entanglement and the optimal loss for each of the two measures $E\\in\\{\\mathcal N_{ABC},E_{\\mathrm{sq}}\\}$.\n\nExplain the coincidence and settle it exactly. For each of the two measures, does $p_\\ast=2/5$ satisfy\n$$\nE(\\rho_{p_\\ast})\\le E(\\rho_p)\n\\qquad\\text{and}\\qquad\n\\Delta_E(\\rho_{p_\\ast})\\le\\Delta_E(\\rho_p)\n$$\nfor every real $p\\in[0,1]$? The loss at each parameter uses an attaining measurement and a bound valid for every allowed measurement.",
+      "id": "common-minimizer-for-both-measures",
+      "lean_fragment": "  let coincidentMinimum (initial : ℝ → ℝ) (retained : ℝ → (Fin 2 → ℂ) → ℝ) : Prop :=\n    ∃ minimumLoss : ℝ,\n      isOptimalLoss initial retained (2 / 5) minimumLoss ∧\n      ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n        initial (2 / 5) ≤ initial p ∧\n          ∃ loss : ℝ, isOptimalLoss initial retained p loss ∧ minimumLoss ≤ loss\n  coincidentMinimum initialNegativity retainedNegativity ∧\n    coincidentMinimum initialSquashed retainedSquashed",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6d3e944c25e1be8876911eeda13af4bbbf09a28",
+  "reading": {
+    "en": {
+      "contribution": "The proposition spells out the candidate of two fifths and checks the two global minima across the full real mixing interval, with an attained optimum over all complex projective measurements at every parameter.",
+      "credit": "Zhen-Peng Xu, Satoya Imai, and Otfried Gühne posed the question after Equation Six and supplied the measurement reduction and numerical evidence in Figure Two and Supplemental Appendix C.",
+      "motivation": "The numerical example asks why the same superposition minimizes both the original entanglement and the loss under optimal classicalization. An exact comparison explains the observed agreement for the two measures.",
+      "statement": "For three qubits $A,B,C$, let $\\rho_p=|\\psi(p)\\rangle\\langle\\psi(p)|$, where\n$$\n|\\psi(p)\\rangle=\\sqrt{p}\\,|\\mathrm{GHZ}\\rangle+\\sqrt{1-p}\\,|W\\rangle,\\qquad 0\\le p\\le1,\n$$\n$$\n|\\mathrm{GHZ}\\rangle=\\frac{|000\\rangle+|111\\rangle}{\\sqrt 2},\\qquad\n|W\\rangle=\\frac{|001\\rangle+|010\\rangle+|100\\rangle}{\\sqrt 3}.\n$$\nClassicalize $C$ by an entanglement-breaking channel from a qubit to a qubit, and let $\\Delta_E(\\rho_p)$ be the least loss of entanglement for such a channel. The authors report numerically that $p=0.4$ minimizes both the initial entanglement and the optimal loss for each of the two measures $E\\in\\{\\mathcal N_{ABC},E_{\\mathrm{sq}}\\}$.\n\nExplain the coincidence and settle it exactly. For each of the two measures, does $p_\\ast=2/5$ satisfy\n$$\nE(\\rho_{p_\\ast})\\le E(\\rho_p)\n\\qquad\\text{and}\\qquad\n\\Delta_E(\\rho_{p_\\ast})\\le\\Delta_E(\\rho_p)\n$$\nfor every real $p\\in[0,1]$? The loss at each parameter uses an attaining measurement and a bound valid for every allowed measurement.",
+      "title": "Do initial entanglement and classicalization loss share a minimizer in the Greenberger–Horne–Zeilinger and W superposition?"
+    },
+    "zh": {
+      "contribution": "目标将候选参数精确表述为五分之二，在整个实参数闭区间上分别比较两种度量的初始纠缠和最优损失，并要求每个参数处的测量最优值可以达到。",
+      "credit": "原题由 Zhen-Peng Xu、Satoya Imai 和 Otfried Gühne 在式六后的段落提出。测量化简源于观察二，数值证据见图二和补充材料附录 C。",
+      "motivation": "原论文的数值例子询问，为何同一个叠加态使初始纠缠和最优经典化损失同时达到最小。精确比较可以解释这一现象在两种度量下的共同表现。",
+      "statement": "对三个量子比特 $A,B,C$，令 $\\rho_p=|\\psi(p)\\rangle\\langle\\psi(p)|$，其中\n$$\n|\\psi(p)\\rangle=\\sqrt{p}\\,|\\mathrm{GHZ}\\rangle+\\sqrt{1-p}\\,|W\\rangle,\\qquad 0\\le p\\le1,\n$$\n$$\n|\\mathrm{GHZ}\\rangle=\\frac{|000\\rangle+|111\\rangle}{\\sqrt 2},\\qquad\n|W\\rangle=\\frac{|001\\rangle+|010\\rangle+|100\\rangle}{\\sqrt 3}.\n$$\n用从量子比特到量子比特的纠缠破坏信道对 $C$ 做经典化，以 $\\Delta_E(\\rho_p)$ 表示这类信道所致的最小纠缠损失。作者根据数值计算报告，对 $E\\in\\{\\mathcal N_{ABC},E_{\\mathrm{sq}}\\}$ 中的每一种度量，初始纠缠与最优损失都在 $p=0.4$ 时达到最小值。\n\n请解释这一重合现象，并严格判断对两种度量中的每一种，$p_\\ast=2/5$ 是否使得每个实数 $p\\in[0,1]$ 都满足下列两条不等式。\n$$\nE(\\rho_{p_\\ast})\\le E(\\rho_p)\n\\qquad\\text{且}\\qquad\n\\Delta_E(\\rho_{p_\\ast})\\le\\Delta_E(\\rho_p)\n$$\n每个参数处的最优损失须由某个测量达到，并对所有允许的测量给出下界。",
+      "title": "格林伯格–霍恩–蔡林格态与 W 态叠加的初始纠缠和经典化损失是否在同一点最小？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014711-6972-CoincidentEntanglementMinimaUnderQubitClassicalization",
+  "review_scope": {
+    "boundary_cases": "The parameter bounds include the W state and the Greenberger–Horne–Zeilinger state. A zero-probability branch contributes zero. A normalized branch with zero determinant has zero entanglement.",
+    "correspondence": {
+      "conclusion": "For each measure the input entanglement and achieved optimal loss at two fifths are at most the respective values at every other allowed parameter, including the endpoints.",
+      "correspondence": "The marginal determinant supplies the input values. The conditional coefficient matrix supplies the weighted branch values, and the attainment and universal bound jointly specify the minimum loss.",
+      "definitions": "The paper defines the two measures by the sum of the three standard negativities and by half the infimum of conditional multipartite information over extensions. Only pure inputs and pure flagged branches enter the scalar calculation.",
+      "hypotheses": "The measured subsystem and output register are both qubits. The parameter is real in the closed unit interval and the two branch bras form an orthonormal complex basis.",
+      "reviewer": "site-review-hgz25UI6Je8NsnB3tF532hBBxYYYH5hxf6o6GUXLcw8",
+      "scope": "The proposition addresses the three-qubit superposition example in Section Three, subsection A. The later simultaneous unboundedness question uses a distinct state family and conclusion.",
+      "source_statement": "The last sentence of the three-qubit paragraph following Equation Six asks why the state reported at four tenths also minimizes the entanglement change."
+    },
+    "dependencies": "The source correspondence uses the pure-state parts of Equations Four and Five, the state in Equation Six, the projective reduction in Observation Two, and Equations Twenty-Seven through Twenty-Nine. The frozen declaration imports only Mathlib.",
+    "domains": "The inputs are three qubits and the mixing parameter ranges over the real closed unit interval. The optimization uses all orthonormal pairs of complex two-component measurement bras.",
+    "nonvacuity": "The candidate two fifths lies inside the interval, and the computational basis is available for every parameter. The measurement space is compact. The scalar objectives are continuous, with branch entropy bounded by its probability at vanishing weight.",
+    "preparer": "site-publication-d6d3e944c25e1be8876911eeda13af4bbbf09a28",
+    "reviewer": "site-review-hgz25UI6Je8NsnB3tF532hBBxYYYH5hxf6o6GUXLcw8",
+    "source_sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762",
+    "target_digest": "9cf46824ce92fe69318147684001104f7370d046547104a404b5751059753307"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhen-Peng Xu",
+      "Satoya Imai",
+      "Otfried Gühne"
+    ],
+    "locator": "Page three, Section Three, subsection A, the three-qubit paragraph following Equation Six, and Figure Two.",
+    "path": "README.md",
+    "prior_credit": "Xu, Imai, and Gühne gave the reduction to projective measurements in Observation Two and the numerical comparison in Figure Two and Supplemental Appendix C.",
+    "revision": "d6d3e944c25e1be8876911eeda13af4bbbf09a28",
+    "sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762"
+  },
+  "source_digest": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762",
+  "sources": {
+    "README.md": {
+      "sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let marginalDeterminant (p : ℝ) : ℝ := (5 * p ^ 2 - 4 * p + 8) / 36\n  let binaryEntropy (x : ℝ) : ℝ :=\n    -(x * Real.log x + (1 - x) * Real.log (1 - x)) / Real.log 2\n  let entropyFromDeterminant (d : ℝ) : ℝ :=\n    binaryEntropy ((1 - Real.sqrt (1 - 4 * d)) / 2)\n  let initialNegativity (p : ℝ) : ℝ := 3 * Real.sqrt (marginalDeterminant p)\n  let initialSquashed (p : ℝ) : ℝ := 3 / 2 * entropyFromDeterminant (marginalDeterminant p)\n  let isMeasurement (u v : Fin 2 → ℂ) : Prop :=\n    Complex.normSq (u 0) + Complex.normSq (u 1) = 1 ∧\n    Complex.normSq (v 0) + Complex.normSq (v 1) = 1 ∧\n    star (u 0) * v 0 + star (u 1) * v 1 = 0\n  let branchData (p : ℝ) (u : Fin 2 → ℂ) : ℝ × ℝ :=\n    let a : ℂ := (Real.sqrt (p / 2) : ℝ)\n    let b : ℂ := (Real.sqrt ((1 - p) / 3) : ℝ)\n    let topLeft := a * u 0 + b * u 1\n    let offDiagonal := b * u 0\n    let bottomRight := a * u 1\n    let weight :=\n      Complex.normSq topLeft + 2 * Complex.normSq offDiagonal + Complex.normSq bottomRight\n    let determinantSq := Complex.normSq (topLeft * bottomRight - offDiagonal ^ 2)\n    (weight, determinantSq)\n  let retainedNegativity (p : ℝ) (u : Fin 2 → ℂ) : ℝ :=\n    2 * Real.sqrt (branchData p u).2\n  let retainedSquashed (p : ℝ) (u : Fin 2 → ℂ) : ℝ :=\n    let (weight, determinantSq) := branchData p u\n    weight * entropyFromDeterminant (determinantSq / weight ^ 2)\n  let isOptimalLoss (initial : ℝ → ℝ) (retained : ℝ → (Fin 2 → ℂ) → ℝ)\n      (p loss : ℝ) : Prop :=\n    (∃ u v : Fin 2 → ℂ, isMeasurement u v ∧\n      loss = initial p - (retained p u + retained p v)) ∧\n    (∀ u v : Fin 2 → ℂ, isMeasurement u v →\n      loss ≤ initial p - (retained p u + retained p v))\n  let coincidentMinimum (initial : ℝ → ℝ) (retained : ℝ → (Fin 2 → ℂ) → ℝ) : Prop :=\n    ∃ minimumLoss : ℝ,\n      isOptimalLoss initial retained (2 / 5) minimumLoss ∧\n      ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n        initial (2 / 5) ≤ initial p ∧\n          ∃ loss : ℝ, isOptimalLoss initial retained p loss ∧ minimumLoss ≤ loss\n  coincidentMinimum initialNegativity retainedNegativity ∧\n    coincidentMinimum initialSquashed retainedSquashed\n",
+    "state": "preparing",
+    "target_digest": "9cf46824ce92fe69318147684001104f7370d046547104a404b5751059753307"
+  },
+  "target_id": "proposition"
+}
