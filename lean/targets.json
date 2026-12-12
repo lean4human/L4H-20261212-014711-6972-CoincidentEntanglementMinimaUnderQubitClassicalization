@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014711-6972-CoincidentEntanglementMinimaUnderQubitClassicalization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For three qubits $A,B,C$, let $\\rho_p=|\\psi(p)\\rangle\\langle\\psi(p)|$, where\n$$\n|\\psi(p)\\rangle=\\sqrt{p}\\,|\\mathrm{GHZ}\\rangle+\\sqrt{1-p}\\,|W\\rangle,\\qquad 0\\le p\\le1,\n$$\n$$\n|\\mathrm{GHZ}\\rangle=\\frac{|000\\rangle+|111\\rangle}{\\sqrt 2},\\qquad\n|W\\rangle=\\frac{|001\\rangle+|010\\rangle+|100\\rangle}{\\sqrt 3}.\n$$\nClassicalize $C$ by an entanglement-breaking channel from a qubit to a qubit, and let $\\Delta_E(\\rho_p)$ be the least loss of entanglement for such a channel. The authors report numerically that $p=0.4$ minimizes both the initial entanglement and the optimal loss for each of the two measures $E\\in\\{\\mathcal N_{ABC},E_{\\mathrm{sq}}\\}$.\n\nExplain the coincidence and settle it exactly. For each of the two measures, does $p_\\ast=2/5$ satisfy\n$$\nE(\\rho_{p_\\ast})\\le E(\\rho_p)\n\\qquad\\text{and}\\qquad\n\\Delta_E(\\rho_{p_\\ast})\\le\\Delta_E(\\rho_p)\n$$\nfor every real $p\\in[0,1]$? The loss at each parameter uses an attaining measurement and a bound valid for every allowed measurement.",
+          "title": "Do initial entanglement and classicalization loss share a minimizer in the Greenberger–Horne–Zeilinger and W superposition?",
+          "value": "An exact explanation of the observed common minimizer connects the initial pure-state entanglement with the optimized entanglement retained by a qubit register for both measures."
+        },
+        "zh": {
+          "statement": "对三个量子比特 $A,B,C$，令 $\\rho_p=|\\psi(p)\\rangle\\langle\\psi(p)|$，其中\n$$\n|\\psi(p)\\rangle=\\sqrt{p}\\,|\\mathrm{GHZ}\\rangle+\\sqrt{1-p}\\,|W\\rangle,\\qquad 0\\le p\\le1,\n$$\n$$\n|\\mathrm{GHZ}\\rangle=\\frac{|000\\rangle+|111\\rangle}{\\sqrt 2},\\qquad\n|W\\rangle=\\frac{|001\\rangle+|010\\rangle+|100\\rangle}{\\sqrt 3}.\n$$\n用从量子比特到量子比特的纠缠破坏信道对 $C$ 做经典化，以 $\\Delta_E(\\rho_p)$ 表示这类信道所致的最小纠缠损失。作者根据数值计算报告，对 $E\\in\\{\\mathcal N_{ABC},E_{\\mathrm{sq}}\\}$ 中的每一种度量，初始纠缠与最优损失都在 $p=0.4$ 时达到最小值。\n\n请解释这一重合现象，并严格判断对两种度量中的每一种，$p_\\ast=2/5$ 是否使得每个实数 $p\\in[0,1]$ 都满足下列两条不等式。\n$$\nE(\\rho_{p_\\ast})\\le E(\\rho_p)\n\\qquad\\text{且}\\qquad\n\\Delta_E(\\rho_{p_\\ast})\\le\\Delta_E(\\rho_p)\n$$\n每个参数处的最优损失须由某个测量达到，并对所有允许的测量给出下界。",
+          "title": "格林伯格–霍恩–蔡林格态与 W 态叠加的初始纠缠和经典化损失是否在同一点最小？",
+          "value": "严格说明共同极小点的来由，可同时揭示两种度量下初始纯态纠缠与量子比特寄存器最优保留纠缠之间的关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhen-Peng Xu",
+          "Satoya Imai",
+          "Otfried Gühne"
+        ],
+        "locator": "Page three, Section Three, subsection A, the three-qubit paragraph following Equation Six, and Figure Two.",
+        "path": "README.md",
+        "prior_credit": "Xu, Imai, and Gühne gave the reduction to projective measurements in Observation Two and the numerical comparison in Figure Two and Supplemental Appendix C.",
+        "revision": "d6d3e944c25e1be8876911eeda13af4bbbf09a28",
+        "sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762"
+      },
+      "state": "preparing",
+      "target_digest": "9cf46824ce92fe69318147684001104f7370d046547104a404b5751059753307"
+    }
+  }
 }
