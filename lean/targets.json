@@ -24,6 +24,30 @@
           "value": "严格说明共同极小点的来由，可同时揭示两种度量下初始纯态纠缠与量子比特寄存器最优保留纠缠之间的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter bounds include the W state and the Greenberger–Horne–Zeilinger state. A zero-probability branch contributes zero. A normalized branch with zero determinant has zero entanglement.",
+        "correspondence": {
+          "conclusion": "For each measure the input entanglement and achieved optimal loss at two fifths are at most the respective values at every other allowed parameter, including the endpoints.",
+          "correspondence": "The marginal determinant supplies the input values. The conditional coefficient matrix supplies the weighted branch values, and the attainment and universal bound jointly specify the minimum loss.",
+          "definitions": "The paper defines the two measures by the sum of the three standard negativities and by half the infimum of conditional multipartite information over extensions. Only pure inputs and pure flagged branches enter the scalar calculation.",
+          "hypotheses": "The measured subsystem and output register are both qubits. The parameter is real in the closed unit interval and the two branch bras form an orthonormal complex basis.",
+          "reviewer": "site-review-hgz25UI6Je8NsnB3tF532hBBxYYYH5hxf6o6GUXLcw8",
+          "scope": "The proposition addresses the three-qubit superposition example in Section Three, subsection A. The later simultaneous unboundedness question uses a distinct state family and conclusion.",
+          "source_statement": "The last sentence of the three-qubit paragraph following Equation Six asks why the state reported at four tenths also minimizes the entanglement change."
+        },
+        "dependencies": "The source correspondence uses the pure-state parts of Equations Four and Five, the state in Equation Six, the projective reduction in Observation Two, and Equations Twenty-Seven through Twenty-Nine. The frozen declaration imports only Mathlib.",
+        "domains": "The inputs are three qubits and the mixing parameter ranges over the real closed unit interval. The optimization uses all orthonormal pairs of complex two-component measurement bras.",
+        "evidence": {
+          "audit_sha256": "2864260277916c4c5db16468af8dd58675d7a755d413a749dc4ca0e40edc01c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "576b312ef46b4d53807f98d2ce82e0bb14f1268e149c74c1dc8bc4556fbb11e8"
+        },
+        "nonvacuity": "The candidate two fifths lies inside the interval, and the computational basis is available for every parameter. The measurement space is compact. The scalar objectives are continuous, with branch entropy bounded by its probability at vanishing weight.",
+        "preparer": "site-publication-d6d3e944c25e1be8876911eeda13af4bbbf09a28",
+        "reviewer": "site-review-hgz25UI6Je8NsnB3tF532hBBxYYYH5hxf6o6GUXLcw8",
+        "source_sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762",
+        "target_digest": "9cf46824ce92fe69318147684001104f7370d046547104a404b5751059753307"
+      },
       "source": {
         "authors": [
           "Zhen-Peng Xu",
@@ -36,7 +60,7 @@
         "revision": "d6d3e944c25e1be8876911eeda13af4bbbf09a28",
         "sha256": "8e7bc60dca08fda09106ecb88b8aabcc027406b2d9d9286300c8d0ad589a9762"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9cf46824ce92fe69318147684001104f7370d046547104a404b5751059753307"
     }
   }
